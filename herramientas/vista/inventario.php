@@ -6,6 +6,7 @@
 		<title>GYM-Sena</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<?php require_once 'head.php'; ?> 		
+		<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 	</head>
 	<body class="bg-light" oncontextmenu="return false" onkeydown="return false">		
 		<?php require_once 'hederMenu.php'; ?> 
@@ -39,37 +40,37 @@
 												</div>
 												<div class="modal-body">
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Nombre de la maquina:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="nombre_maquina" class="col-form-label">Nombre de la máquina:</label>
+														<input type="text" id="nombre_maquina" name="nombre_maquina" class="form-control" maxlength="150" required>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Descripción:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="descripcion_maquina" class="col-form-label">Descripción:</label>
+														<input type="text" id="descripcion_maquina" name="descripcion_maquina" class="form-control" maxlength="150">
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Estado:</label>
-														<select class="form-select" id="recipient-name" name="recipient-name" style="cursor:pointer;" >
+														<label for="estado_maquina" class="col-form-label">Estado:</label>
+														<select class="form-select" id="estado_maquina" name="estado_maquina" required>
 															<option value="">Seleccione un estado</option>
-															<option value="1">Disponible</option>
-															<option value="2">En mantenimiento</option>
-															<option value="3">Fuera de servicio</option>
+															<option value="Disponible">Disponible</option>
+															<option value="En mantenimiento">En mantenimiento</option>
+															<option value="Fuera de servicio">Fuera de servicio</option>
 														</select>													
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Area:</label>
-														<select class="form-select" id="recipient-name" name="recipient-name" style="cursor:pointer;" >
-															<option value="">Seleccione un área</option>
-															<option value="1">Área Pecho</option>
-															<option value="2">Área Piernas</option>
-															<option value="3">Área Abdomen</option>
-															<option value="4">Área Brazos</option>
-															<option value="5">Área Funcional</option>
+														<label for="idespacio_FK" class="col-form-label">Espacio:</label>
+														<select class="form-select" id="idespacio_FK" name="idespacio_FK" required>
+															<option value="">Seleccione un espacio</option>
+															<option value="1">Espacio Pecho</option>
+															<option value="2">Espacio Piernas</option>
+															<option value="3">Espacio Abdomen</option>
+															<option value="4">Espacio Brazos</option>
+															<option value="5">Espacio Funcional</option>
 														</select>													
 													</div>
 												</div>
 												<div class="modal-footer">
 													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-													<button type="button" class="btn btn-primary">Guardar cambios</button>
+													<button type="button" class="btn btn-primary" id="btnGuardarMaquina">Guardar cambios</button>
 												</div>
 											</div>
 										</div>
@@ -81,5 +82,7 @@
 			</main>
 		<!-- ================= CIERRE CONTENIDO DE CADA PAGINA ================= -->
 		<?php require_once 'fooderMenu.php'; ?> 
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+		<script src="../js/inventario.js?v=<?= filemtime(__DIR__ . '/../js/inventario.js') ?>" defer></script>
 	</body>
 </html>

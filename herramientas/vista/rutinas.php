@@ -1,4 +1,10 @@
-<?php require_once '../include/antiIntruccion_and_Testin.php'; ?>
+<?php
+require_once '../include/antiIntruccion_and_Testin.php';
+require_once '../include/conex.php';
+$ejercicios = $conexion->query(
+	'SELECT idejercicio, nombre_ejercicio FROM ejercicios ORDER BY nombre_ejercicio'
+);
+?>
 <!DOCTYPE html>
 <html lang="es">
 	<head>
@@ -6,6 +12,7 @@
 		<title>GYM-Sena</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<?php require_once 'head.php'; ?> 		
+		<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 	</head>
 	<body class="bg-light" oncontextmenu="return false" onkeydown="return false">		
 		<?php require_once 'hederMenu.php'; ?> 
@@ -42,40 +49,52 @@
 												</div>
 												<div class="modal-body">
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Nombre de la rutina:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="nombre_rutina" class="col-form-label">Nombre de la rutina:</label>
+														<input type="text" id="nombre_rutina" name="nombre_rutina" class="form-control" maxlength="50" required>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Descripción:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="descripcion_rutina" class="col-form-label">Descripción:</label>
+														<input type="text" id="descripcion_rutina" name="descripcion_rutina" class="form-control" maxlength="50">
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Objetivo:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="objetivo_rutina" class="col-form-label">Objetivo:</label>
+														<select class="form-select" id="objetivo_rutina" name="objetivo_rutina" required>
+															<option value="">Seleccione un objetivo</option>
+															<option value="Ganar masa muscular">Ganar masa muscular</option>
+															<option value="Perder grasa o definición">Perder grasa o definición</option>
+															<option value="Recomposición corporal">Recomposición corporal</option>
+															<option value="Aumentar la fuerza o potencia">Aumentar la fuerza o potencia</option>
+															<option value="Mejorar resistencia">Mejorar resistencia</option>
+														</select>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Nivel:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="nivel_rutina" class="col-form-label">Nivel:</label>
+														<select class="form-select" id="nivel_rutina" name="nivel_rutina" required>
+															<option value="">Seleccione un nivel</option>
+															<option value="Principiante">Principiante</option>
+															<option value="Intermedio">Intermedio</option>
+															<option value="Avanzado">Avanzado</option>
+															<option value="Experto">Experto</option>
+															<option value="Master">Master</option>
+														</select>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Series:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="series" class="col-form-label">Series:</label>
+														<input type="text" id="series" name="series" class="form-control" maxlength="50">
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Ejercicios:</label>
-														<select class="form-select" id="recipient-name" name="recipient-name" style="cursor:pointer;" >
+														<label for="idejercicio_FK" class="col-form-label">Ejercicios:</label>
+														<select class="form-select" id="idejercicio_FK" name="idejercicio_FK">
 															<option value="">Seleccione un ejercicio</option>
-															<option value="1">Ejercicio 1</option>
-															<option value="2">Ejercicio 2</option>
-															<option value="3">Ejercicio 3</option>
-															<option value="4">Ejercicio 4</option>
-															<option value="5">Ejercicio 5</option>
+															<?php while ($ejercicio = $ejercicios->fetch_assoc()): ?>
+																<option value="<?= (int) $ejercicio['idejercicio'] ?>"><?= e($ejercicio['nombre_ejercicio']) ?></option>
+															<?php endwhile; ?>
 														</select>
 													</div>
 												</div>
 												<div class="modal-footer">
 													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-													<button type="button" class="btn btn-primary">Guardar cambios</button>
+													<button type="button" class="btn btn-primary" id="btnGuardarRutina">Guardar cambios</button>
 												</div>
 											</div>
 										</div>
@@ -134,6 +153,8 @@
 			</main>
 		<!-- ================= CIERRE CONTENIDO DE CADA PAGINA ================= -->
 		<?php require_once 'fooderMenu.php'; ?> 
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+		<script src="../js/rutinas.js?v=<?= filemtime(__DIR__ . '/../js/rutinas.js') ?>" defer></script>
 	</body>
 </html>
 

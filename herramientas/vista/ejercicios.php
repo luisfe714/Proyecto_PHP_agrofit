@@ -1,4 +1,10 @@
-<?php require_once '../include/antiIntruccion_and_Testin.php'; ?>
+<?php
+require_once '../include/antiIntruccion_and_Testin.php';
+require_once '../include/conex.php';
+$maquinas = $conexion->query(
+	'SELECT idmaquinas, nombre_maquina FROM maquinas ORDER BY nombre_maquina'
+);
+?>
 <!DOCTYPE html>
 <html lang="es">
 	<head>
@@ -6,6 +12,7 @@
 		<title>GYM-Sena</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<?php require_once 'head.php'; ?> 		
+		<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 	</head>
 	<body class="bg-light" oncontextmenu="return false" onkeydown="return false">		
 		<?php require_once 'hederMenu.php'; ?> 
@@ -39,43 +46,42 @@
 												</div>
 												<div class="modal-body">
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Nombre del ejercicio:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="nombre_ejercicio" class="col-form-label">Nombre del ejercicio:</label>
+														<input type="text" id="nombre_ejercicio" name="nombre_ejercicio" class="form-control" maxlength="50" required>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Descripción:</label>
-														<input type="text" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="descripcion" class="col-form-label">Descripción:</label>
+														<input type="text" id="descripcion" name="descripcion" class="form-control" maxlength="50" required>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Vídeo demostrativo:</label>
-														<input type="file" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" >
+														<label for="video_demostracion" class="col-form-label">Vídeo demostrativo:</label>
+														<!-- <input type="file" id="recipient-name" name="recipient-name" class="form-control" style="cursor:pointer;" > -->
+														<input type="text" id="video_demostracion" name="video_demostracion" class="form-control" maxlength="50" required>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Músculos trabajados:</label>
-														<select class="form-select" id="recipient-name" name="recipient-name" style="cursor:pointer;" >
+														<label for="idmusculo_FK" class="col-form-label">Músculos trabajados:</label>
+														<select class="form-select" id="idmusculo_FK" name="idmusculo_FK">
 															<option value="">Seleccione un músculo</option>
 															<option value="1">Pectorales</option>
-															<option value="2">Quadriceps</option>
+															<option value="2">Cuádriceps</option>
 															<option value="3">Abdominales</option>
-															<option value="4">Biceps</option>
-															<option value="5">Triceps</option>
+															<option value="4">Bíceps</option>
+															<option value="5">Tríceps</option>
 														</select>
 													</div>
 													<div class="mb-3"> 
-														<label for="recipient-name" class="col-form-label">Maquina:</label>
-														<select class="form-select" id="recipient-name" name="recipient-name" style="cursor:pointer;" >
+														<label for="idmaquina_FK" class="col-form-label">Maquina:</label>
+														<select class="form-select" id="idmaquina_FK" name="idmaquina_FK">
 															<option value="">Seleccione una maquina</option>
-															<option value="1">Maquina Pecho</option>
-															<option value="2">Maquina Piernas</option>
-															<option value="3">Maquina Abdomen</option>
-															<option value="4">Maquina Brazos</option>
-															<option value="5">Maquina Funcional</option>
+															<?php while ($maquina = $maquinas->fetch_assoc()): ?>
+																<option value="<?= (int) $maquina['idmaquinas'] ?>"><?= e($maquina['nombre_maquina']) ?></option>
+															<?php endwhile; ?>
 														</select>
 													</div>
 												</div>
 												<div class="modal-footer">
 													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-													<button type="button" class="btn btn-primary">Guardar cambios</button>
+													<button type="button" class="btn btn-primary" id="btnGuardarEjercicio">Guardar cambios</button>
 												</div>
 											</div>
 										</div>
@@ -87,5 +93,7 @@
 			</main>
 		<!-- ================= CIERRE CONTENIDO DE CADA PAGINA ================= -->
 		<?php require_once 'fooderMenu.php'; ?> 
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+		<script src="../js/ejercicios.js?v=<?= filemtime(__DIR__ . '/../js/ejercicios.js') ?>" defer></script>
 	</body>
 </html>

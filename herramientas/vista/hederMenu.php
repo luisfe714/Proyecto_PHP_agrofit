@@ -46,11 +46,11 @@
 									<div class="collapse" id="subUsuarios" data-bs-parent="#listaMenu">
 										<ul class="nav flex-column ms-4 small">
 											<li><a class="nav-link text-white-50" href="usuarios.php">Usuarios</a></li>
-											<li><a class="nav-link text-white-50" href="rol.php">Roles</a></li>
+											<!-- <li><a class="nav-link text-white-50" href="rol.php">Roles</a></li> -->
 											<li><a class="nav-link text-white-50" href="areas.php">Areas</a></li>
 											<li><a class="nav-link text-white-50" href="rutinas.php">Rutinas</a></li>
 											<li><a class="nav-link text-white-50" href="inventario.php">Inventario</a></li>
-											<li><a class="nav-link text-white-50" href="reportes.php">Reportes</a></li>
+											<!--<li><a class="nav-link text-white-50" href="reportes.php">Reportes</a></li> -->
 											<li><a class="nav-link text-white-50" href="ejercicios.php">Ejercicios</a></li>
 										</ul>
 									</div>
