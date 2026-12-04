@@ -1,8 +1,8 @@
 -- --------------------------------------------------------
 -- Host:                         127.0.0.1
--- Versión del servidor:         8.4.7 - MySQL Community Server - GPL
+-- Versión del servidor:         10.4.32-MariaDB - mariadb.org binary distribution
 -- SO del servidor:              Win64
--- HeidiSQL Versión:             12.21.0.7344
+-- HeidiSQL Versión:             12.20.0.7320
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -15,22 +15,21 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 
--- Volcando estructura de base de datos para modelo_adso_753
-CREATE DATABASE IF NOT EXISTS `modelo_adso_753` /*!40100 DEFAULT CHARACTER SET utf32 COLLATE utf32_spanish2_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `modelo_adso_753`;
+-- Volcando estructura de base de datos para luisfe_bd
+CREATE DATABASE IF NOT EXISTS `luisfe_bd` /*!40100 DEFAULT CHARACTER SET utf32 COLLATE utf32_spanish2_ci */;
+USE `luisfe_bd`;
 
--- Volcando estructura para tabla modelo_adso_753.area
+-- Volcando estructura para tabla luisfe_bd.area
 CREATE TABLE IF NOT EXISTS `area` (
-  `idArea` int NOT NULL AUTO_INCREMENT,
-  `nombreArea` varchar(300) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `idCentro_FK` int DEFAULT NULL,
+  `idArea` int(11) NOT NULL AUTO_INCREMENT,
+  `nombreArea` varchar(300) DEFAULT NULL,
+  `idCentro_FK` int(11) DEFAULT NULL,
   PRIMARY KEY (`idArea`),
   KEY `nombreArea` (`nombreArea`(250)),
-  KEY `FK_area_centros` (`idCentro_FK`),
-  CONSTRAINT `FK_area_centros` FOREIGN KEY (`idCentro_FK`) REFERENCES `centros` (`idCentro`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
+  KEY `FK_area_centros` (`idCentro_FK`)
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.area: ~23 rows (aproximadamente)
+-- Volcando datos para la tabla luisfe_bd.area: ~15 rows (aproximadamente)
 REPLACE INTO `area` (`idArea`, `nombreArea`, `idCentro_FK`) VALUES
 	(1, 'Agroindustria y alimentos', 9113),
 	(2, 'Transversal', 9113),
@@ -39,35 +38,27 @@ REPLACE INTO `area` (`idArea`, `nombreArea`, `idCentro_FK`) VALUES
 	(5, 'Gestión agropecuaria', 9113),
 	(6, 'Agroindustria y alimentos', 9113),
 	(7, 'Construcción rural', 9113),
-	(8, 'Construcción rural', 9113),
-	(9, 'Agrícola', 9113),
-	(10, 'Agrícola', 9113),
 	(11, 'Gestión agropecuaria', 9113),
 	(12, 'Pecuaria', 9113),
-	(13, 'Agrícola', 9113),
-	(14, 'Agrícola', 9113),
 	(15, 'Minería', 9113),
-	(16, 'Pecuaria', 9113),
-	(17, 'Agrícola', 9113),
-	(18, 'Minería', 9113),
-	(19, 'Agrícola', 9113),
-	(20, 'Pecuaria', 9113),
-	(21, 'Agrícola', 9113),
 	(22, 'Gestión agropecuaria', 9113),
-	(23, 'Sistemas', 9118);
+	(23, 'Sistemas', 9118),
+	(24, 'Bienestar al Aprendiz', 9113),
+	(25, 'Pecuariedad', 9513),
+	(26, 'Alimentacion', 9301);
 
--- Volcando estructura para tabla modelo_adso_753.cargos
+-- Volcando estructura para tabla luisfe_bd.cargos
 CREATE TABLE IF NOT EXISTS `cargos` (
-  `idCargo` int NOT NULL AUTO_INCREMENT,
-  `nombreCargo` varchar(200) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `idCentro_Fk` int DEFAULT NULL,
+  `idCargo` int(11) NOT NULL AUTO_INCREMENT,
+  `nombreCargo` varchar(200) DEFAULT NULL,
+  `idCentro_Fk` int(11) DEFAULT NULL,
   PRIMARY KEY (`idCargo`),
   KEY `nombreCargo` (`nombreCargo`),
   KEY `FK_cargos_centros` (`idCentro_Fk`),
-  CONSTRAINT `FK_cargos_centros` FOREIGN KEY (`idCentro_Fk`) REFERENCES `centros` (`idCentro`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `FK_cargos_centros` FOREIGN KEY (`idCentro_Fk`) REFERENCES `centros` (`idCentro`) ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.cargos: ~56 rows (aproximadamente)
+-- Volcando datos para la tabla luisfe_bd.cargos: ~56 rows (aproximadamente)
 REPLACE INTO `cargos` (`idCargo`, `nombreCargo`, `idCentro_Fk`) VALUES
 	(1, 'Miembro del Consejo Directivo Nacional', 9113),
 	(2, 'Director(a) General', 9113),
@@ -126,20 +117,20 @@ REPLACE INTO `cargos` (`idCargo`, `nombreCargo`, `idCentro_Fk`) VALUES
 	(55, 'Comité de Evaluación y Seguimiento', 9113),
 	(56, 'Comité Técnico de Centro', 9113);
 
--- Volcando estructura para tabla modelo_adso_753.centros
+-- Volcando estructura para tabla luisfe_bd.centros
 CREATE TABLE IF NOT EXISTS `centros` (
-  `idCentro` int NOT NULL AUTO_INCREMENT,
-  `nombreCentro` varchar(500) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `direccionCentro` varchar(500) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `telefonoCentro` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `idRegional_FK` int NOT NULL,
+  `idCentro` int(11) NOT NULL AUTO_INCREMENT,
+  `nombreCentro` varchar(500) DEFAULT NULL,
+  `direccionCentro` varchar(500) DEFAULT NULL,
+  `telefonoCentro` varchar(50) DEFAULT NULL,
+  `idRegional_FK` int(11) NOT NULL,
   PRIMARY KEY (`idCentro`),
   KEY `nombreCentro` (`nombreCentro`(250)),
   KEY `FK_centros_regional` (`idRegional_FK`),
-  CONSTRAINT `FK_centros_regional` FOREIGN KEY (`idRegional_FK`) REFERENCES `regional` (`idRegional`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `FK_centros_regional` FOREIGN KEY (`idRegional_FK`) REFERENCES `regional` (`idRegional`) ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=9549 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.centros: ~58 rows (aproximadamente)
+-- Volcando datos para la tabla luisfe_bd.centros: ~58 rows (aproximadamente)
 REPLACE INTO `centros` (`idCentro`, `nombreCentro`, `direccionCentro`, `telefonoCentro`, `idRegional_FK`) VALUES
 	(9103, 'Centro para el Desarrollo Agroecológico y Agroindustrial', '4\r\n9104', 'Centro Agroempresarial y Minero', 5),
 	(9105, 'Centro Internacional Náutico, Fluvial y Portuario', '5\r\n9304', 'Centro de Comercio y Servicios', 5),
@@ -200,18 +191,47 @@ REPLACE INTO `centros` (`idCentro`, `nombreCentro`, `direccionCentro`, `telefono
 	(9547, 'Centro Ambiental y Ecoturístico del Nororiente Amazónico', '16\r\n9533', 'Centro de Desarrollo Agroindustrial, Turístico y T', 17),
 	(9548, 'Centro Agropecuario y de Servicios Ambientales ""Jiri-Jirimo""', '32\r\n9531', 'Centro de Producción y Transformación Agroindustri', 33);
 
--- Volcando estructura para tabla modelo_adso_753.regional
+-- Volcando estructura para tabla luisfe_bd.ejercicios
+CREATE TABLE IF NOT EXISTS `ejercicios` (
+  `idejercicio` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_ejercicio` varchar(50) NOT NULL,
+  `descripcion` varchar(50) NOT NULL,
+  `video_demostracion` varchar(50) NOT NULL,
+  `idmusculo_FK` varchar(50) DEFAULT NULL,
+  `idmaquina_FK` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`idejercicio`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
+
+-- Volcando datos para la tabla luisfe_bd.ejercicios: ~1 rows (aproximadamente)
+REPLACE INTO `ejercicios` (`idejercicio`, `nombre_ejercicio`, `descripcion`, `video_demostracion`, `idmusculo_FK`, `idmaquina_FK`) VALUES
+	(2, 'Curl de biceps', 'Un ejercicio complicado', 'video demostrando', '4', '1');
+
+-- Volcando estructura para tabla luisfe_bd.maquinas
+CREATE TABLE IF NOT EXISTS `maquinas` (
+  `idmaquinas` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_maquina` varchar(150) DEFAULT NULL,
+  `descripcion_maquina` varchar(150) DEFAULT NULL,
+  `estado_maquina` varchar(150) DEFAULT NULL,
+  `idespacio_FK` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`idmaquinas`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
+
+-- Volcando datos para la tabla luisfe_bd.maquinas: ~1 rows (aproximadamente)
+REPLACE INTO `maquinas` (`idmaquinas`, `nombre_maquina`, `descripcion_maquina`, `estado_maquina`, `idespacio_FK`) VALUES
+	(1, 'Prensa de Cuadriceps', 'funciona', 'Disponible', '2');
+
+-- Volcando estructura para tabla luisfe_bd.regional
 CREATE TABLE IF NOT EXISTS `regional` (
-  `idRegional` int NOT NULL AUTO_INCREMENT,
-  `nombreRegional` int DEFAULT NULL,
-  `direccionRegional` varchar(300) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `celularRegional` varchar(500) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `correoRegional` varchar(500) COLLATE utf32_spanish2_ci DEFAULT NULL,
+  `idRegional` int(11) NOT NULL AUTO_INCREMENT,
+  `nombreRegional` int(11) DEFAULT NULL,
+  `direccionRegional` varchar(300) DEFAULT NULL,
+  `celularRegional` varchar(500) DEFAULT NULL,
+  `correoRegional` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`idRegional`),
   KEY `nombreRegional` (`nombreRegional`)
 ) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.regional: ~33 rows (aproximadamente)
+-- Volcando datos para la tabla luisfe_bd.regional: ~33 rows (aproximadamente)
 REPLACE INTO `regional` (`idRegional`, `nombreRegional`, `direccionRegional`, `celularRegional`, `correoRegional`) VALUES
 	(1, 0, 'Calle 51 No. 57-70', '311007639', '311007639@hotmail.com'),
 	(2, 0, 'Carrera 20 No. 28-163', '304874131', '304874131@hotmail.com'),
@@ -247,49 +267,65 @@ REPLACE INTO `regional` (`idRegional`, `nombreRegional`, `direccionRegional`, `c
 	(32, 0, 'Carrera 10 No. 15-71 Barrio La Primavera', '304889004', '304889004@hotmail.com'),
 	(33, 0, 'Calle 12 No. 10-60 Centro', '303410390', '303410390@hotmail.com');
 
--- Volcando estructura para tabla modelo_adso_753.rol
+-- Volcando estructura para tabla luisfe_bd.rol
 CREATE TABLE IF NOT EXISTS `rol` (
-  `idRol` int NOT NULL AUTO_INCREMENT,
-  `nombreRol` varchar(250) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `idCentro_FK` int DEFAULT NULL,
+  `idRol` int(11) NOT NULL AUTO_INCREMENT,
+  `nombreRol` varchar(250) DEFAULT NULL,
+  `idCentro_FK` int(11) DEFAULT NULL,
   PRIMARY KEY (`idRol`),
   KEY `FK_rol_centros` (`idCentro_FK`),
-  CONSTRAINT `FK_rol_centros` FOREIGN KEY (`idCentro_FK`) REFERENCES `centros` (`idCentro`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `FK_rol_centros` FOREIGN KEY (`idCentro_FK`) REFERENCES `centros` (`idCentro`) ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.rol: ~3 rows (aproximadamente)
+-- Volcando datos para la tabla luisfe_bd.rol: ~3 rows (aproximadamente)
 REPLACE INTO `rol` (`idRol`, `nombreRol`, `idCentro_FK`) VALUES
 	(1, 'Almacenista', 9113),
 	(2, 'Aprendiz', 9113),
 	(3, 'Administrador(a)', 9113);
 
--- Volcando estructura para tabla modelo_adso_753.usuarios
+-- Volcando estructura para tabla luisfe_bd.rutinas
+CREATE TABLE IF NOT EXISTS `rutinas` (
+  `idrutina` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_rutina` varchar(50) NOT NULL,
+  `descripcion_rutina` varchar(50) DEFAULT NULL,
+  `objetivo_rutina` varchar(50) NOT NULL,
+  `nivel_rutina` varchar(50) NOT NULL,
+  `series` varchar(50) DEFAULT NULL,
+  `idejercicio_FK` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`idrutina`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
+
+-- Volcando datos para la tabla luisfe_bd.rutinas: ~1 rows (aproximadamente)
+REPLACE INTO `rutinas` (`idrutina`, `nombre_rutina`, `descripcion_rutina`, `objetivo_rutina`, `nivel_rutina`, `series`, `idejercicio_FK`) VALUES
+	(1, 'Rutina Pierna', 'puede ser peligrosa', 'Ganar masa muscular', 'Intermedio', '12', '1');
+
+-- Volcando estructura para tabla luisfe_bd.usuarios
 CREATE TABLE IF NOT EXISTS `usuarios` (
-  `idUsuario` int NOT NULL AUTO_INCREMENT,
+  `idUsuario` int(11) NOT NULL AUTO_INCREMENT,
   `fechaRegistroUsuario` date DEFAULT NULL,
-  `numeroIdentificacionUsuario` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `nombresUsuario` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `apellidosUsuario` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `correoUsuario` varchar(50) CHARACTER SET utf32 COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `contrasenaUsuario` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `estadoUsuario` varchar(50) COLLATE utf32_spanish2_ci DEFAULT NULL,
-  `idCentroF_fk` int DEFAULT NULL,
-  `idRol` int DEFAULT NULL,
-  `idCargo` int DEFAULT NULL,
-  `idArea_FK` int DEFAULT NULL,
+  `numeroIdentificacionUsuario` varchar(50) DEFAULT NULL,
+  `nombresUsuario` varchar(50) DEFAULT NULL,
+  `apellidosUsuario` varchar(50) DEFAULT NULL,
+  `correoInstitucionalUsuario` varchar(50) DEFAULT NULL,
+  `contrasenaUsuario` varchar(50) DEFAULT NULL,
+  `estadoUsuario` varchar(50) DEFAULT NULL,
+  `idCentroF_fk` int(11) DEFAULT NULL,
+  `idRol` int(11) DEFAULT NULL,
+  `idCargo` int(11) DEFAULT NULL,
+  `idArea_FK` int(11) DEFAULT NULL,
   PRIMARY KEY (`idUsuario`),
   KEY `FK_usuarios_centros` (`idCentroF_fk`),
   KEY `FK_usuarios_cargos` (`idCargo`),
   KEY `FK_usuarios_area` (`idArea_FK`),
   KEY `FK_usuarios_rol` (`idRol`),
-  CONSTRAINT `FK_usuarios_area` FOREIGN KEY (`idArea_FK`) REFERENCES `area` (`idArea`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `FK_usuarios_cargos` FOREIGN KEY (`idCargo`) REFERENCES `cargos` (`idCargo`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `FK_usuarios_centros` FOREIGN KEY (`idCentroF_fk`) REFERENCES `centros` (`idCentro`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `FK_usuarios_rol` FOREIGN KEY (`idRol`) REFERENCES `rol` (`idRol`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5001 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
+  CONSTRAINT `FK_usuarios_area` FOREIGN KEY (`idArea_FK`) REFERENCES `area` (`idArea`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_usuarios_cargos` FOREIGN KEY (`idCargo`) REFERENCES `cargos` (`idCargo`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_usuarios_centros` FOREIGN KEY (`idCentroF_fk`) REFERENCES `centros` (`idCentro`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_usuarios_rol` FOREIGN KEY (`idRol`) REFERENCES `rol` (`idRol`) ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5003 DEFAULT CHARSET=utf32 COLLATE=utf32_spanish2_ci;
 
--- Volcando datos para la tabla modelo_adso_753.usuarios: ~4.893 rows (aproximadamente)
-REPLACE INTO `usuarios` (`idUsuario`, `fechaRegistroUsuario`, `numeroIdentificacionUsuario`, `nombresUsuario`, `apellidosUsuario`, `correoUsuario`, `contrasenaUsuario`, `estadoUsuario`, `idCentroF_fk`, `idRol`, `idCargo`, `idArea_FK`) VALUES
+-- Volcando datos para la tabla luisfe_bd.usuarios: ~5.002 rows (aproximadamente)
+REPLACE INTO `usuarios` (`idUsuario`, `fechaRegistroUsuario`, `numeroIdentificacionUsuario`, `nombresUsuario`, `apellidosUsuario`, `correoInstitucionalUsuario`, `contrasenaUsuario`, `estadoUsuario`, `idCentroF_fk`, `idRol`, `idCargo`, `idArea_FK`) VALUES
 	(1, '0000-00-00', '29004584', 'Cristian Andrea', 'Munoz Garcia', 'cristian.munoz2@misena.edu.co', '520063', 'Inactivo', 9113, 2, 18, 13),
 	(2, '0000-00-00', '80140561', 'Santiago Andres', 'Martinez Garcia', 'santiago.martinez3@misena.edu.co', '980094', 'Inactivo', 9113, 3, 41, 17),
 	(3, '0000-00-00', '49163511', 'Luis Fernanda', 'Herrera Herrera', 'luis.herrera4@misena.edu.co', '956314', 'Inactivo', 9113, 1, 53, 18),
@@ -5289,7 +5325,9 @@ REPLACE INTO `usuarios` (`idUsuario`, `fechaRegistroUsuario`, `numeroIdentificac
 	(4997, '0000-00-00', '25058780', 'Yulieth Paola', 'Garcia Hernandez', 'yulieth.garcia4998@misena.edu.co', '289862', 'Inactivo', 9113, 1, 53, 18),
 	(4998, '0000-00-00', '21980132', 'Maria Sebastian', 'Rojas Castro', 'maria.rojas4999@misena.edu.co', '148374', 'Inactivo', 9113, 1, 51, 11),
 	(4999, '0000-00-00', '95940923', 'Natalia Paola', 'Perez Ramirez', 'natalia.perez5000@misena.edu.co', '909663', 'Inactivo', 9113, 3, 36, 6),
-	(5000, '0000-00-00', '55283308', 'Johanna Eduardo', 'Herrera Moreno', 'johanna.herrera5001@misena.edu.co', '410203', 'Inactivo', 9113, 1, 22, 16);
+	(5000, '0000-00-00', '55283308', 'Johanna Eduardo', 'Herrera Moreno', 'johanna.herrera5001@misena.edu.co', '410203', 'Inactivo', 9113, 1, 22, 16),
+	(5001, '2026-12-02', '10545324234', 'Ander', 'Aragon', 'andresaragon@sena.edu.co', NULL, 'Activo', 9113, 2, 51, 21),
+	(5002, '2026-12-03', '10111232432', 'Wilmer', 'Peña', 'wpena@sena.edu.co', NULL, 'Activo', 9113, 3, 56, 15);
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
